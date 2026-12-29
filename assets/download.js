@@ -2,8 +2,8 @@
 // the iPhone test version and checks a downloaded file against them.
 (()=>{
 'use strict';
-const api='https://api.github.com/repos/3mmajestic/MOST-Project/releases?per_page=40';
-const all='https://github.com/3mmajestic/MOST-Project/releases';
+const api='https://api.github.com/repos/3mmajestic/Flit/releases?per_page=40';
+const all='https://github.com/3mmajestic/Flit/releases';
 const box=document.getElementById('get'),tabs=[...document.querySelectorAll('.system')];
 if(!box)return;
 const quote=text=>text.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
@@ -43,7 +43,7 @@ function load(){
       matches.sort((a,b)=>number(b)-number(a));
       for(const release of matches){
         const [,version,build]=release.tag_name.match(form);
-        const base='https://github.com/3mmajestic/MOST-Project/releases/download/'+release.tag_name+'/';
+        const base='https://github.com/3mmajestic/Flit/releases/download/'+release.tag_name+'/';
         const known=file=>file&&typeof file.name==='string'&&/^[A-Za-z0-9._-]+$/.test(file.name)&&file.browser_download_url===base+file.name;
         if(os==='linux'){
           const stem='MOST-Linux-'+version+'-b'+build;
@@ -62,7 +62,7 @@ function load(){
         if(!file||file.state!=='uploaded'||!(file.size>0))continue;
         const sum=release.assets.find(one=>known(one)&&one.name===file.name+'.sha256'&&one.state==='uploaded'&&one.size>0);
         if(newest)builds[os]={version,build,date:release.published_at,file:base+file.name,size:Number(file.size)||0,sum:sum&&base+sum.name,
-          page:'https://github.com/3mmajestic/MOST-Project/releases/tag/'+release.tag_name};
+          page:'https://github.com/3mmajestic/Flit/releases/tag/'+release.tag_name};
         // GitHub works this checksum out itself when a file is published.
         remember(file?.digest,{os,version,build,newest});
         newest=false;
@@ -75,11 +75,11 @@ const STEPS={
   windows:[['Download the ZIP and extract it to a folder of your choice, for example Documents\\Flit.','Pobierz ZIP i rozpakuj go do wybranego folderu, np. Dokumenty\\Flit.'],
     ['Run most.exe. Windows SmartScreen may warn about an unknown app: choose “More info”, then “Run anyway”.','Uruchom most.exe. Windows SmartScreen może ostrzec o nieznanej aplikacji: wybierz „Więcej informacji”, a potem „Uruchom mimo to”.'],
     ['Allow Flit on private networks when Windows Firewall asks, so nearby devices can find it.','Zezwól Flit na dostęp w sieciach prywatnych, gdy zapyta Zapora Windows, aby urządzenia w pobliżu mogły go znaleźć.'],
-    ['Turn on update checks in Settings → Updates to get new builds inside the app.','Włącz sprawdzanie aktualizacji w Ustawienia → Aktualizacje, aby dostawać nowe wersje w aplikacji.']],
+    ['After 0.4.0-beta, download the next version here and install it over the current one.','Po 0.4.0-beta pobierz następną wersję tutaj i zainstaluj ją na obecnej.']],
   android:[['Download the APK on your phone.','Pobierz plik APK na telefonie.'],
     ['Open it and allow installing apps from your browser or file manager when Android asks.','Otwórz go i zezwól na instalowanie aplikacji z przeglądarki lub menedżera plików, gdy Android zapyta.'],
     ['Open Flit and allow notifications, so it can tell you about incoming files in the background.','Otwórz Flit i zezwól na powiadomienia, aby informował o przychodzących plikach w tle.'],
-    ['Turn on update checks in Settings → Updates to get new builds inside the app.','Włącz sprawdzanie aktualizacji w Ustawienia → Aktualizacje, aby dostawać nowe wersje w aplikacji.']],
+    ['After 0.4.0-beta, download the next version here and install it over the current one.','Po 0.4.0-beta pobierz następną wersję tutaj i zainstaluj ją na obecnej.']],
   ios:[['Download the IPA. It is unsigned, so it does not open with a tap.','Pobierz plik IPA. Nie ma podpisu, więc nie zainstaluje się po dotknięciu.'],
     ['Sign and install it with your Apple Account, using a tool for installing apps from outside the App Store, for example <a href="https://sidestore.io/" target="_blank" rel="noopener">SideStore</a>. We haven’t tested Flit with it ourselves.','Podpisz go i zainstaluj ze swoim kontem Apple, narzędziem do aplikacji spoza App Store, na przykład <a href="https://sidestore.io/" target="_blank" rel="noopener">SideStore</a>. Sami nie sprawdzaliśmy go jeszcze z Flitem.'],
     ['If the iPhone does not open the app, trust your account in Settings → General → VPN & Device Management, and turn on Developer Mode in Settings → Privacy & Security.','Jeśli iPhone nie chce otworzyć aplikacji, zaufaj swojemu kontu w Ustawienia → Ogólne → VPN i zarządzanie urządzeniem oraz włącz Tryb dewelopera w Ustawienia → Prywatność i ochrona.'],
@@ -129,7 +129,7 @@ function drawLinux(){
       <h2 ${T('Updates and network','Aktualizacje i sieć')}></h2>
       <p ${T('Flit tells you about new versions and opens this page. You install updates yourself.','Flit informuje o nowej wersji i otwiera tę stronę. Aktualizację instalujesz samodzielnie.')}></p>
       <p ${T('If your firewall blocks Flit, allow UDP 45873 and TCP 45874 only on your trusted local network.','Jeśli zapora blokuje Flit, zezwól na ruch UDP 45873 i TCP 45874 tylko w zaufanej sieci lokalnej.')}></p>
-      <a href="https://github.com/3mmajestic/MOST-Project/blob/main/linux/flit-public-key.pem" ${T('Public key for checking signatures','Klucz publiczny do sprawdzania podpisów')}></a>
+      <a href="https://github.com/3mmajestic/Flit/blob/main/linux/flit-public-key.pem" ${T('Public key for checking signatures','Klucz publiczny do sprawdzania podpisów')}></a>
     </section>`;
   Flit.apply(box);
 }
